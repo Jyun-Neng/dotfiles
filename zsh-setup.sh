@@ -98,9 +98,16 @@ function install_oh_my_zsh() {
     return 0
   fi
 
+  # Download first, so a failed download isn't mistaken for a finished installation.
+  local installer
+  if ! installer="$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"; then
+    log_message "${COLOR_RED}" "  ERROR: Failed to download Oh My Zsh. Check your internet connection." >&2
+    exit 1
+  fi
+
   # Set RUNZSH=no and CHSH=no to prevent the installer from running 'exec zsh',
   # which would stop the current script's execution.
-  if sh -c "RUNZSH=no CHSH=no $(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"; then
+  if RUNZSH=no CHSH=no sh -c "${installer}"; then
     log_message "${COLOR_GREEN}" "  SUCCESS: Oh My Zsh installation complete."
   else
     log_message "${COLOR_RED}" "  ERROR: Oh My Zsh installation failed." >&2
