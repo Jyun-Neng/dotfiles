@@ -1,5 +1,5 @@
 typeset -U path PATH
-export PATH="/opt/homebrew/bin:$PATH:$HOME/.fzf/bin"
+export PATH="/opt/homebrew/bin:$PATH"
 
 eval "$(starship init zsh)"
 
