@@ -2,8 +2,7 @@
 #
 # File: setup.sh
 # Description: Uses GNU Stow to symlink configuration files into their target
-# locations. This script assumes the current working directory is the root
-# of the dotfiles repository.
+# locations. You can run it from any folder.
 
 # Usage:
 #   bash setup.sh               Set up every config.
@@ -12,6 +11,9 @@
 # Set strict mode: Exit immediately if a command exits with a non-zero status.
 # Fail on usage of an uninitialized variable.
 set -eu
+
+# The configs are next to this script, so work from its folder.
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
 # --- Configuration ---
 
