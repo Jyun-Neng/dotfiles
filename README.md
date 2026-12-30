@@ -35,7 +35,15 @@ Run the commands in the steps below from this folder.
 
 ### 3. Choose Your Configs
 
-Every config needs [**GNU Stow**](https://www.gnu.org/software/stow/), which symlinks the files into place:
+**To set up everything**, install every tool, the font, and iTerm2 from the [Brewfile](./Brewfile):
+
+```shell
+brew bundle
+```
+
+You can then skip the other `brew install` commands in steps 3 and 4. Homebrew also upgrades any of these tools you already have.
+
+**To set up only some configs**, start with [**GNU Stow**](https://www.gnu.org/software/stow/), which symlinks the files into place:
 
 ```shell
 brew install stow
