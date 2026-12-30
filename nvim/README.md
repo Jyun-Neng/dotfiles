@@ -1,6 +1,6 @@
 # Jim's Neovim setup
 
-It needs Neovim 0.13 or later. For the keys, see the [cheat sheet](doc/CHEATSHEET.md).
+It needs Neovim 0.13 or later. For the keys, see the [cheat sheet](../doc/nvim-cheatsheet.md).
 
 ## 1. Prerequisites
 
@@ -87,8 +87,6 @@ To make the letters, type your name into the [Text to ASCII Art Generator](https
 ```text
 dotfiles/nvim/
 ├── README.md                this document
-├── doc/
-│   └── CHEATSHEET.md        cheat sheet of keys
 ├── init.lua                 entry point
 ├── nvim-pack-lock.json      plugin versions
 ├── stylua.toml              Lua formatting
@@ -219,7 +217,7 @@ What this setup does differently from normal Neovim. Ordinary settings are in `c
 
 ## 8. Keys
 
-The [cheat sheet](doc/CHEATSHEET.md) lists the keys to know, both this config's and the useful built-in ones. `<leader>` is Space. To search every key in use, press `<leader>sk`.
+The [cheat sheet](../doc/nvim-cheatsheet.md) lists the keys to know, both this config's and the useful built-in ones. `<leader>` is Space. To search every key in use, press `<leader>sk`.
 
 The keys themselves are set in `config/keymaps.lua` and `plugins/keymaps.lua`. If the cheat sheet disagrees with them, those files are right.
 
@@ -230,7 +228,7 @@ The keys themselves are set in `config/keymaps.lua` and `plugins/keymaps.lua`. I
 | Adding | Put it in |
 |---|---|
 | An option or file type rule | `config/options.lua` |
-| A key | `config/keymaps.lua`, or `plugins/keymaps.lua` if it uses a plugin. Then add it to `doc/CHEATSHEET.md` |
+| A key | `config/keymaps.lua`, or `plugins/keymaps.lua` if it uses a plugin. Then add it to `doc/nvim-cheatsheet.md` in the dotfiles repository |
 | Automatic behavior | `config/autocmds.lua`, or the plugin's group file if it uses a plugin |
 | A plugin | 1. Its address in `plugins/init.lua`<br>2. Its `setup()` in a group file<br>3. Its keys in `plugins/keymaps.lua` |
 | A language server | `plugins/coding.lua`: its name in `vim.lsp.enable()`, and any settings above that line |

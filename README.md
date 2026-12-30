@@ -131,6 +131,14 @@ If you already have your own config:
 
 ---
 
+## 📖 Cheat Sheets
+
+* [**Zsh**](./doc/zsh-cheatsheet.md): `fzf` search, folder jumping, and command line editing
+* [**tmux**](./doc/tmux-cheatsheet.md): panes, windows, sessions, and copying
+* [**Neovim**](./doc/nvim-cheatsheet.md): this config's keys and the useful built-in ones
+
+---
+
 ## 🤝 Contribution
 
 If you have any suggestions or find any issues, feel free to open an issue or submit a pull request!

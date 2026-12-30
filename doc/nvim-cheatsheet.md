@@ -2,7 +2,7 @@
 
 A cheat sheet for this setup. `<leader>` is Space, `<C-x>` is Ctrl+x, `<A-x>` is Option+x and `<S-x>` is Shift+x.
 
-If the Option keys do nothing, check the Left Option key setting in step 4 of the [dotfiles README](../../README.md).
+If the Option keys do nothing, check the Left Option key setting in step 4 of the [dotfiles README](../README.md).
 
 **Forgot a key?** Press Space and wait for the hints, or search all keys with `<leader>sk`.
 

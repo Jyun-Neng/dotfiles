@@ -39,18 +39,16 @@ readonly CLAUDE_TARGET_DIR="${HOME}/.claude"
 # Arguments:
 #   1: The package name (e.g., 'zsh', 'starship').
 #   2: The target directory (e.g., '$HOME', '$HOME/.config').
-#   3: Optional: A regex of files to skip, on top of stow's default ignore list.
 # Returns:
 #   0 on success, 1 on failure.
 function run_stow() {
   local package="$1"
   local target_dir="$2"
-  local ignore="${3:-}"
 
   echo "Attempting to stow '${package}' to '${target_dir}'..."
 
   # Execute stow command.
-  if command stow ${ignore:+"--ignore=${ignore}"} --target "${target_dir}" "${package}"; then
+  if command stow --target "${target_dir}" "${package}"; then
     echo "SUCCESS: '${package}' stowed successfully."
     return 0
   else
@@ -128,8 +126,7 @@ function setup_config() {
       ;;
     nvim)
       ensure_directory_exists "${NVIM_TARGET_DIR}"
-      # The documents in nvim/doc are only for reading in the repository.
-      run_stow "nvim" "${NVIM_TARGET_DIR}" "^doc"
+      run_stow "nvim" "${NVIM_TARGET_DIR}"
       ;;
     claude)
       ensure_directory_exists "${CLAUDE_TARGET_DIR}"
