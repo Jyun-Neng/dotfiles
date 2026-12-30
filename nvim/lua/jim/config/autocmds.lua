@@ -15,6 +15,17 @@ au({ "FocusGained", "TermClose" }, {
   end,
 })
 
+-- Keep splits equal when the terminal or tmux pane changes size, such as with tmux zoom
+au("VimResized", {
+  callback = function()
+    for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
+      vim.api.nvim_win_call(vim.api.nvim_tabpage_get_win(tab), function()
+        vim.cmd.wincmd("=")
+      end)
+    end
+  end,
+})
+
 -- Reopen files at the last cursor position
 au("BufReadPost", {
   callback = function(ev)

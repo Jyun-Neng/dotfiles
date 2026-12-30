@@ -208,6 +208,7 @@ What this setup does differently from normal Neovim. Ordinary settings are in `c
 
 - **Line numbers:** hybrid. The current line shows its real number and the others show their distance from it. While typing, all lines show real numbers.
 - **Reopening a file:** the cursor returns to where it was when you last closed the file.
+- **Splits:** they return to equal sizes when Neovim's own size changes, such as with tmux zoom. Sizes you set by hand are lost then.
 - **Working folder:** it follows the file you open, moving to that file's git project. The sidebar and searches move with it.
 - **Closing files:** the `<leader>b` keys never close a file with unsaved changes.
 - **Saving to a new folder:** if the file's folder doesn't exist, `:w` creates it. A mistyped folder name gives no warning.
