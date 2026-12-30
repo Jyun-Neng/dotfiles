@@ -31,7 +31,7 @@ git clone https://github.com/Jyun-Neng/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
-Run the scripts in the steps below from this folder.
+Run the commands in the steps below from this folder.
 
 ### 3. Choose Your Configs
 
@@ -45,7 +45,7 @@ Then install the tools for each config you want:
 
 | Config | Sets up | Tools to install |
 | --- | --- | --- |
-| `zsh` | The shell | `brew install starship zoxide bat`, then step 5 |
+| `zsh` | The shell | `brew install starship zoxide bat fzf`, then step 5 |
 | `starship` | The look of the prompt | `brew install starship` |
 | `tmux` | Several terminal windows in one | `brew install tmux fzf` |
 | `nvim` | The editor | See the [Neovim prerequisites](./nvim/README.md#1-prerequisites) |
@@ -58,7 +58,7 @@ What each tool is for:
 | [**Starship**](https://starship.rs/) | `zsh`, `starship` | The shell prompt |
 | [**Zoxide**](https://github.com/ajeetdsouza/zoxide) | `zsh` | A smarter `cd` command |
 | [**bat**](https://github.com/sharkdp/bat) | `zsh` | File previews in `fzf` |
-| [**fzf**](https://github.com/junegunn/fzf) | `zsh`, `tmux`, `nvim` | Fuzzy search. For `zsh`, step 5 installs it |
+| [**fzf**](https://github.com/junegunn/fzf) | `zsh`, `tmux`, `nvim` | Fuzzy search |
 | [**tmux**](https://github.com/tmux/tmux) | `tmux` | Several terminal windows in one |
 
 ### 4. Set Up the Font and Terminal
@@ -79,13 +79,11 @@ In another terminal, look for the same three settings.
 
 ### 5. Install Oh My Zsh and Zsh Plugins (`zsh` Only)
 
-This script installs [Oh My Zsh](https://ohmyz.sh), [fzf](https://github.com/junegunn/fzf), and all required Zsh plugins:
+This script installs [Oh My Zsh](https://ohmyz.sh) and all required Zsh plugins:
 
 ```shell
 bash zsh-setup.sh
 ```
-
-> **Note:** To learn how to use `fzf`, please refer to the linked repository.
 
 ### 6. Create the Symlinks
 
