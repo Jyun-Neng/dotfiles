@@ -29,7 +29,7 @@ function M.close(buf)
   return true
 end
 
--- Close the current file. With { split = true }, close its splits too.
+-- Close the current file, or Neovim if it is the last one. With { split = true }, close its splits too.
 function M.close_current(opts)
   local buf = vim.api.nvim_get_current_buf()
   if not vim.bo[buf].buflisted then
@@ -37,6 +37,9 @@ function M.close_current(opts)
   end
   if vim.bo[buf].modified then
     return vim.notify("Not closed: this file has unsaved changes", vim.log.levels.WARN)
+  end
+  if #vim.fn.getbufinfo({ buflisted = 1 }) == 1 then
+    return vim.cmd.quitall()
   end
   if opts and opts.split then
     vim.cmd.bdelete(buf)

@@ -1,4 +1,5 @@
 require("neo-tree").setup({
+  close_if_last_window = true, -- so :q on the last file closes Neovim too
   popup_border_style = "rounded",
   window = { mappings = { ["d"] = "trash" } },
   filesystem = {

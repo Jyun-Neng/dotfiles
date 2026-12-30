@@ -28,7 +28,7 @@ In a search window: Enter opens, `<C-v>` opens in a vertical split, `<C-s>` in a
 |---|---|
 | ⭐ `<S-h>` / `<S-l>` | Previous / next tab; `[b` / `]b` also work |
 | ⭐ `<leader>bb` | Last used file; `` <leader>` `` also works |
-| ⭐ `<leader>bd` | Close this file |
+| ⭐ `<leader>bd` | Close this file; on the last one, close Neovim |
 | `<leader>bD` | Close this file and its split |
 | `<leader>bo` | Close all other files |
 | `<leader>bl` / `<leader>br` | Close tabs to the left / right |
