@@ -1,4 +1,5 @@
-export PATH=$PATH:/opt/homebrew/bin:$HOME/.fzf/bin
+typeset -U path PATH
+export PATH="/opt/homebrew/bin:$PATH:$HOME/.fzf/bin"
 
 eval "$(starship init zsh)"
 
@@ -19,16 +20,18 @@ plugins=(
         zsh-vi-mode
 )
 
+# Preferred editor. Plugins read it, so set it before loading them
+export EDITOR='nvim'
+
 source $ZSH/oh-my-zsh.sh
 
 # You may need to manually set your language environment
 export LANG=en_US.UTF-8
 
-# Preferred editor
-export EDITOR='nvim'
-
 export XDG_CONFIG_HOME="$HOME/.config"
 
+# Load Anaconda only if it is installed
+if [ -d /opt/anaconda3 ]; then
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
 __conda_setup="$('/opt/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
@@ -43,6 +46,12 @@ else
 fi
 unset __conda_setup
 # <<< conda initialize <<<
+fi
+
+# Theme for the file preview
+export BAT_THEME="Catppuccin Mocha"
+# bat has no tmux language, and Bash is close enough
+export BAT_OPTS='--map-syntax="tmux.conf:Bourne Again Shell (bash)"'
 
 export FZF_CTRL_T_OPTS="
   --style full
