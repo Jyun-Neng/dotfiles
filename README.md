@@ -118,7 +118,7 @@ If you already have your own config:
   fast-theme XDG:catppuccin/themes/catppuccin-mocha
   ```
 * **`starship`**: The `zsh` config already turns it on. If you use your own `.zshrc`, add `eval "$(starship init zsh)"` to it.
-* **`tmux`**: Run `tmux`. The theme installs by itself, but you must install the other plugins: press `prefix` (`Ctrl+q`) + `I` (capital i), then Enter when it's done.
+* **`tmux`**: Run `tmux`. The first start downloads the theme and plugins, so give it a moment.
 * **`nvim`**: Follow [Setup and updates](./nvim/README.md#2-setup-and-updates) in the Neovim README to install the plugins and language servers.
 
 ### Example: Only the Neovim Config
